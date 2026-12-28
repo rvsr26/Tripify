@@ -25,7 +25,7 @@
 - **💬 Hierarchical Agent Debate**: Multi-agent negotiation (CEO → Planning/Financial/Risk Managers → Specialized Experts) with real-time disagreement visualizers.
 - **🏃 Digital Twin Traveler Simulator**: Stress-tests daily traveler fatigue curves (0-100), queue delays, and weather vulnerability before itinerary approval.
 - **🔍 Critic Agent Self-Reflection**: Evaluates plans across 7 quality dimensions (Budget, Safety, Culture, Efficiency, Weather, Carbon, Walking) and generates automated confidence scores (0-100%).
-- **🆘 Autonomous Emergency AI**: Disruption recovery engine for cancelled flights or extreme weather, searching alternative flights and recalculating costs in under 8 seconds.
+- **🆘 Autonomous Emergency AI**: Disruption recovery flow for cancelled flights or extreme weather, searching alternatives and recalculating trip costs. Response time depends on external provider/API latency.
 - **🗺️ Collaborative War Room Atlas**: Real-time multiplayer whiteboard canvas over Socket.io with live cursor tracking and marker syncing.
 - **⚡ Observability Telemetry & Judge Mode**: Live HUD showing active agent DAGs, token usage, latency (ms), cache hits, and raw MCP tool call payloads.
 
@@ -84,14 +84,18 @@
 
 ---
 
-## 📊 System Benchmarks
+## 📊 Performance Evaluation
 
-| Execution Mode | Latency (ms) | Tokens | Quality Score | Success Rate | MCP Native |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **Single Prompt Wrapper** | 2,400 ms | 1,100 | 68% | 88% | ❌ No |
-| **Multi-Agent Sequential** | 4,200 ms | 4,800 | 89% | 96% | ✅ Yes |
-| **Tree of Thoughts + Parallel** | 1,850 ms | 6,200 | 94% | 99% | ✅ Yes |
-| **Tripify Autonomous AI OS** | **1,450 ms** | **7,800** | **98%** | **99.8%** | ✅ **Yes** |
+Reproducible performance results are not currently published with sufficient methodology and raw artifacts, so this README intentionally does not quote latency, quality, or success-rate numbers.
+
+For a benchmark to be reported, record:
+- commit SHA, hardware/runtime, model/provider and region;
+- scenario dataset, sample count, concurrency and warm-up policy;
+- end-to-end P50/P95/P99 latency, token usage and estimated cost;
+- tool-call success rate, timeout/error rate and quality rubric;
+- raw machine-readable results and the exact command used to reproduce the run.
+
+Do not treat heuristic reflection scores as independently measured itinerary quality.
 
 ---
 
@@ -134,7 +138,7 @@ Open `http://localhost:5173` in your browser.
 ## 🧪 Testing & Verification
 
 ```bash
-# Run Automated Backend Test Suite (12 Pass Assertions)
+# Run Automated Backend Test Suite (13 Assertions)
 cd backend && node tests/index.test.js
 
 # Verify Frontend Production Build

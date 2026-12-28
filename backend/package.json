@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "nodemon src/index.js --watch src",
     "start": "node src/index.js",
-    "lint": "eslint . || true"
+    "lint": "eslint . || true",
+    "test": "node tests/index.test.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
